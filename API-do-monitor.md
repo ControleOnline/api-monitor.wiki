@@ -1,23 +1,26 @@
 # API do monitor
 
-Autenticação: a mesma do api-community. `POST /token` com `{"username": "<e-mail>", "password": "..."}` devolve
-`api_key`; as chamadas seguintes mandam o cabeçalho `API-KEY: <api_key>`. O acesso ao monitor vem da tabela
-`monitor_users` (papel e empresa ligados ao `users.id`):
+Autenticação: a mesma do api-community (login do ui-login, `POST /token`, cabeçalho `API-TOKEN`/`API-KEY` ou
+OAuth no MCP).
 
-| Papel | Vê | Altera |
+Acesso: vem do modelo de pessoas e empresas da CO (`people_link`, regras do `PeopleRoleService`). Cada empresa
+monitorada (`monitor_companies.people_id`) é uma empresa (people) da cadeia da empresa principal do C3PO:
+
+| Vínculo da pessoa | Vê | Altera |
 | --- | --- | --- |
-| `super_admin` | todas as empresas | tudo, inclusive empresas, usuários e Configurações → Paperclip |
-| `company_admin` | a própria empresa | configuração e usuários da própria empresa |
-| `user` | a própria empresa | nada |
-| `system` | todas as empresas (somente leitura) | nada; pensado para outro sistema |
+| owner/manager da empresa principal (super) | todas as empresas | tudo, inclusive empresas e Paperclip |
+| outro vínculo humano com a empresa principal (ex.: employee) | todas as empresas (cadeia comercial) | nada |
+| owner/manager da empresa monitorada | a empresa | serviços avulsos, política, canais, IAs, banco |
+| outro vínculo humano com a empresa monitorada | a empresa | nada |
 
-Sem acesso no monitor a resposta é `403`; empresa de outro cliente responde `404`.
+Pessoas e vínculos são geridos pelas telas e rotas de pessoas/funcionários da CO (ui-employee, `/people_links`).
+Sem nenhuma empresa visível a resposta é `403`; empresa de outro cliente responde `404`.
 
 ## Rotas
 
 Leitura:
 
-- `GET /monitor/me`: usuário, papel, empresa e o que o app pode mostrar.
+- `GET /monitor/me`: pessoa, se é super, empresas visíveis (com `manage`) e o que o app pode mostrar.
 - `GET /monitor/companies[?q=]`: empresas com total de serviços e quantos estão fora do ar.
 - `GET /monitor/companies/{id}/services[?tab=unmonitored]`: serviços checados (status, tipo, frequência em minutos,
   último check, avisos do servidor) ou os não monitorados (`tenancies.monitored = 0`).
@@ -34,8 +37,7 @@ Gestão (admins):
   `DELETE .../registrations/{id}`; `PUT .../database`; `POST .../database/test`.
 - Serviços avulsos (`monitors`): `code`, `name`, `url`, `type`, `frequency_minutes`, `monitored`, `method`,
   `timeout`, `expected_status`, `contract`.
-- `GET|POST /monitor/users`, `PUT /monitor/users/{id}` (a senha é a do login do api-community).
-- `POST /monitor/companies`, `PUT /monitor/companies/{id}` (super-admin).
+- `POST /monitor/companies` (cria também a empresa em people, cliente da empresa principal), `PUT /monitor/companies/{id}` (super-admin).
 - `GET|PUT /monitor/settings/paperclip`, `POST /monitor/settings/paperclip/test` (super-admin).
 
 Públicas: `GET /health`, `GET /monitor/run` (cron), `POST /monitor/register` (agentes do healthcheck-sdk, com o
