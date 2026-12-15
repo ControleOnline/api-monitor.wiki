@@ -3,7 +3,12 @@
 O `/mcp` do api-monitor é o servidor do [controleonline/mcp](https://github.com/ControleOnline/mcp) (mesmo OAuth,
 descoberta em `/.well-known/oauth-protected-resource` e `/.well-known/oauth-authorization-server`) com as
 ferramentas do monitor, registradas como provedor (`McpToolProviderInterface`, controleonline/mcp 1.0.68) e
-filtradas pelo acesso da pessoa (vínculos `people_link`, ver [[API do monitor|API-do-monitor]]):
+filtradas pelo acesso da pessoa (vínculos `people_link`, ver [[API do monitor|API-do-monitor]]).
+
+Desde api-monitor#10 (PR #19), o `/mcp` expõe só as ferramentas base do controleonline/mcp
+(`list_my_companies`, `health_check`, `list_capabilities`) mais as `monitor_*`; as ferramentas de negócio do
+api-community (pedidos, produtos, financeiro etc.) não são carregadas aqui.
+
 
 | Ferramenta | Quem |
 | --- | --- |

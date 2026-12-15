@@ -8,3 +8,11 @@ no ar em `https://c3po.controleonline.com/` (o admin, [app-monitor](https://gith
 - [[Acesso externo|Acesso-externo]]: como outro sistema (por exemplo o MCP do api-community) consulta o C3PO.
 - [[Paperclip]]: incidentes abertos como issue.
 - [[Deploy]]: como o api-monitor é publicado no dd.
+
+## Pacotes
+
+Desde api-monitor#10 (PR #19), o `composer.json` traz só o que o monitor usa: base do API Platform/Doctrine,
+users/common/people (login e acesso), `mcp` (com `integration` e `tasks`, que ele exige) e o `healthcheck-sdk`
+(responde o `/health`). Pacotes de negócio, fiscais, PDF/Excel, OAuth social (`league/oauth2-*`), mautic, vich e
+graphql saíram; as rotas `/oauth/*` de login social deixam de existir. As classes em `shims/` só deixam o container
+compilar sem os pacotes removidos e falham se forem chamadas.

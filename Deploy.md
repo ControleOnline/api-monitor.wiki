@@ -13,3 +13,5 @@ sudo -u monitor -H bash -c 'cd ~/api-monitor && git fetch -q --tags origin && ba
 O script faz checkout da tag, `composer install --no-dev` pelo `composer.lock`, migrações e cache. Segredos ficam
 só no `.env.local` do servidor (permissão 640). O cron do usuário `monitor` chama `/monitor/run` a cada minuto.
 O deploy automático pelo GitHub Actions depende de uma chave SSH como segredo do repositório (ainda não criada).
+
+Tabelas de pacotes removidos em api-monitor#10 continuam no banco (sem migration de remoção).
