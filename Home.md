@@ -19,3 +19,4 @@ users/common/people (login e acesso), `mcp` (com `integration` e `tasks`, que el
 (responde o `/health`). Pacotes de negócio, fiscais, PDF/Excel, OAuth social (`league/oauth2-*`), mautic, vich e
 graphql saíram; as rotas `/oauth/*` de login social deixam de existir. As classes em `shims/` só deixam o container
 compilar sem os pacotes removidos e falham se forem chamadas.
+- [Cadastrar um front estático (sem PHP)](Frontend-estatico)
