@@ -52,3 +52,7 @@ O segundo comando mostra a chave **uma única vez**: cole-a direto no campo **Cr
 - Para listar ou revogar: `npx paperclipai token board list` e `npx paperclipai token board revoke <id>` (mesmo `--api-base`).
 - A chave fica ligada ao usuário que a criou; se esse usuário perder o acesso à empresa, a integração para (o **Testar conexão** mostra o erro).
 - Alternativa pelo painel, se não der para usar o CLI: no agente que vai abrir as issues, **API Keys** → criar. Funciona só se esse agente puder atribuir tarefas ao agente responsável; com uma chave do próprio SysAdmin, as issues ficam criadas e atribuídas por ele mesmo.
+
+## Relatório pós-recuperação da oscilação (0.2.8)
+
+Quando um serviço oscila, as quedas depois da primeira ficam agrupadas no incidente "instável" e não têm issue própria. Quando a oscilação termina (uma janela inteira sem queda), a issue do incidente instável recebe um comentário com início, última queda/volta, duração e o número de quedas agrupadas (com o tempo somado fora do ar). Se o aviso falhar, ele é repetido na rodada seguinte. A queda curta (que volta antes da issue existir) continua sendo registrada depois, com a duração.
