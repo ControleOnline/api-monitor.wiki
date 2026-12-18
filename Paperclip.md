@@ -19,7 +19,7 @@ Fluxo: salve URL e credencial → escolha e salve a empresa → escolha o agente
 
 - **Uma issue por incidente.** O incidente nasce na transição para DOWN (depois de `confirm_failures` falhas seguidas) e fica em `var/monitor/paperclip/incidents.json` com o id da issue. Enquanto o serviço continuar DOWN, nenhuma outra issue é criada.
 - **Conteúdo da issue:** título `[C3PO] Fora do ar: <serviço> (<empresa>)`; descrição com serviço, URL (sem usuário nem query string), empresa, erro e HTTP, horário de início (Brasília), tipo (`monitor_type`), frequência de checagem, tempo de resposta e os dados do `/health` da última leitura válida.
-- **Volta do serviço:** o C3PO comenta na issue que o serviço normalizou, com a duração da queda, e fecha o incidente. Quem fecha a issue é o agente.
+- **Volta do serviço:** o C3PO comenta na issue o **relatório pós-recuperação** (ver abaixo) e só então fecha o incidente. Quem fecha a issue é o agente.
 - **Falha do Paperclip:** o erro fica no incidente (sem a credencial), aparece na tela e no histórico de alertas do serviço, e a chamada é refeita na rodada seguinte. A issue usa `idempotencyKey` fixo por incidente e o comentário usa `clientRequestId` fixo: uma nova tentativa nunca duplica.
 - Incidentes abertos antes de a integração estar pronta (desligada, sem credencial, empresa ou agente) não geram issue.
 - Cada chamada usa até 5 s e só roda se ainda houver tempo no `/monitor/run`; o que não couber fica para a próxima rodada.
@@ -56,3 +56,16 @@ O segundo comando mostra a chave **uma única vez**: cole-a direto no campo **Cr
 ## Relatório pós-recuperação da oscilação (0.2.8)
 
 Quando um serviço oscila, as quedas depois da primeira ficam agrupadas no incidente "instável" e não têm issue própria. Quando a oscilação termina (uma janela inteira sem queda), a issue do incidente instável recebe um comentário com início, última queda/volta, duração e o número de quedas agrupadas (com o tempo somado fora do ar). Se o aviso falhar, ele é repetido na rodada seguinte. A queda curta (que volta antes da issue existir) continua sendo registrada depois, com a duração.
+
+## Relatório pós-recuperação do incidente (agents-mcp#394)
+
+Enquanto o incidente dura, cada `/monitor/run` soma no próprio incidente (`evidence` em `incidents.json`) os checks do histórico do serviço dentro do período fora do ar, sem contar duas vezes; assim uma queda longa não perde os checks que saem do histórico (limite de 100). Na volta, o comentário na issue (Paperclip ou GitHub) traz:
+
+- serviço, empresa, URL (sem usuário nem query string) e chave do incidente;
+- início da queda, recuperação, duração total e fuso (`America/Sao_Paulo`);
+- checks no período e quantos falharam; erros observados com contagem (até 10 tipos, o resto em "outros"); HTTP observados; timeouts; maior tempo de resposta;
+- oscilação (incidente instável e onde chega o relatório da oscilação);
+- canal da escalada (issue Paperclip ou GitHub, e a issue anterior fechada, se houve) e falhas de envio do aviso com o último erro;
+- o que falta: causa raiz e correção registradas na task.
+
+Os erros vêm do histórico já sanitizado pelo checker (sem token nem URL completa). **O incidente só sai de `incidents.json` depois que o relatório é entregue**: se o Paperclip ou o GitHub recusar, o relatório fica devido e é reenviado na rodada seguinte (no Paperclip com `clientRequestId` fixo, sem duplicar).
