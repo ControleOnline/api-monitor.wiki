@@ -8,6 +8,7 @@ no ar em `https://c3po.controleonline.com/` (o admin, [app-monitor](https://gith
 - [[Acesso externo|Acesso-externo]]: como outro sistema (por exemplo o MCP do api-community) consulta o C3PO.
 - [[Paperclip]]: incidentes abertos como issue.
 - [[Dead-man switch|Dead-man-switch]]: heartbeat do monitor e como o checador externo deve conferir.
+- [[Status público|Status-publico]]: `/monitor/status` e `/monitor/status/public` (redundância) e alerta do host do próprio monitor.
 - [[Variáveis de ambiente novas|Variaveis-de-ambiente]]: o que cada variável nova do monitor faz.
 - [[Recursos da API|Recursos-da-API]]: allowlist dos 19 recursos expostos (v0.2.10).
 - [[Deploy]]: como o api-monitor é publicado no dd.
