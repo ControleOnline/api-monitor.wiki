@@ -13,6 +13,10 @@ no ar em `https://c3po.controleonline.com/` (o admin, [app-monitor](https://gith
 - [[Recursos da API|Recursos-da-API]]: allowlist dos 19 recursos expostos (v0.2.10).
 - [[Deploy]]: como o api-monitor é publicado no dd.
 
+## Repositório e operação
+
+- [[Padrão de repositório|Padrao-de-repositorio]]: fork do api-community, branches, arquivos do padrão da org, wiki como submódulo `docs/wiki` e como verificar.
+
 ## Pacotes
 
 Desde api-monitor#10 (PR #19), o `composer.json` traz só o que o monitor usa: base do API Platform/Doctrine,
